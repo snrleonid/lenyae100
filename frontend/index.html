@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="Финансовый детектив — бесплатная игровая платформа по финансовой грамотности и цифровой безопасности.">
+  <title>Финансовый детектив — твоя финансовая суперсила</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/data.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Главная навигация">
+      <a class="brand" href="#dashboard" data-nav="dashboard" aria-label="Финансовый детектив — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 52 52" role="img"><path d="M26 4 44 11v13c0 12-7.5 20-18 24C15.5 44 8 36 8 24V11L26 4Z" fill="#ffb84d"/><path d="M26 10 38 15v9c0 8.5-4.8 14.8-12 18-7.2-3.2-12-9.5-12-18v-9l12-5Z" fill="#15213a"/><circle cx="26" cy="23" r="8" fill="none" stroke="#fff" stroke-width="3"/><path d="m32 29 6 6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>ФИНАНСОВЫЙ</strong><b>ДЕТЕКТИВ</b><small>школа умных решений</small></span>
+      </a>
+
+      <div class="sidebar-label">ТВОЙ ШТАБ</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-nav="dashboard"><span class="nav-icon">⌂</span><span>Главная</span></button>
+        <button class="nav-link" data-nav="quests"><span class="nav-icon">🔎</span><span>Расследования</span><span class="nav-count">4</span></button>
+        <button class="nav-link" data-nav="training"><span class="nav-icon">⚡</span><span>Тренажёры</span></button>
+        <button class="nav-link" data-nav="knowledge"><span class="nav-icon">▤</span><span>База знаний</span></button>
+        <button class="nav-link" data-nav="leaderboard"><span class="nav-icon">♜</span><span>Рейтинг</span></button>
+        <button class="nav-link" data-nav="profile"><span class="nav-icon">◉</span><span>Мой профиль</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-case-card">
+          <div class="case-card-top"><span class="pulse-dot"></span><span>ДЕЛО ДНЯ</span></div>
+          <strong>Не дай себя обмануть</strong>
+          <p>Один верный вопрос может уберечь твои деньги.</p>
+          <button data-nav="quests" class="text-action">Открыть дела <span>→</span></button>
+        </div>
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="avatar-mini">🕵️</div>
+          <div class="sidebar-user-copy"><strong>Гость</strong><small>Прогресс на устройстве</small></div>
+          <button class="dots-button" data-action="auth" aria-label="Войти или зарегистрироваться">•••</button>
+        </div>
+        <div class="sidebar-foot">© 2026 · Учись безопасно</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-title">
+          <div class="eyebrow" id="pageEyebrow">ТВОЙ ЛИЧНЫЙ ШТАБ</div>
+          <h1 id="pageTitle">С возвращением, детектив!</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="coin-pill" title="Виртуальные монеты"><span>◈</span><b id="topCoins">0</b><small>монет</small></div>
+          <button class="icon-button" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☼</button>
+          <button class="profile-button" id="topProfile" data-action="auth"><span class="profile-avatar" id="topAvatar">🕵️</span><span id="topIdentity">Войти</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div id="app" class="app-content" aria-live="polite">
+        <div class="loading-state"><div class="loading-mark">🔎</div><strong>Готовим материалы расследования…</strong><span>Это займёт всего мгновение.</span></div>
+      </div>
+
+      <footer class="main-footer">
+        <span>Финансовая грамотность — это навык, который можно прокачать.</span>
+        <div><a href="/static/privacy.html" target="_blank" rel="noopener">Политика данных</a><span>·</span><a href="/static/about.html" target="_blank" rel="noopener">О проекте</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <section class="cookie-banner" id="cookieBanner" hidden aria-label="Информация о cookie-файлах">
+    <div class="cookie-symbol">◉</div>
+    <div class="cookie-copy"><strong>Немного технической магии</strong><p>Для входа в аккаунт используется необходимая сессионная cookie. Рекламные и аналитические cookie не применяются. Подробности — в <a href="/static/privacy.html" target="_blank" rel="noopener">политике обработки данных</a>.</p></div>
+    <div class="cookie-actions"><button class="button button-quiet" data-action="cookie-essential">Только необходимые</button><button class="button button-primary" data-action="cookie-accept">Понятно</button></div>
+  </section>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" data-action="close-modal" aria-label="Закрыть">×</button>
+      <div class="modal-emblem">🕵️</div>
+      <div class="eyebrow centered">ДОСТУП В ШТАБ</div>
+      <h2 id="authTitle">Твой прогресс под защитой</h2>
+      <p class="modal-lead">Создай аккаунт или войди, чтобы синхронизировать опыт и участвовать в рейтинге.</p>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Войти</button><button class="auth-tab" data-auth-tab="register">Регистрация</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>Логин или электронная почта<input name="login" autocomplete="username" minlength="3" maxlength="190" placeholder="Например, detective_7" required></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="1" maxlength="128" placeholder="Твой пароль" required></label>
+        <button class="button button-primary button-wide" type="submit">Войти в штаб <span>→</span></button>
+        <div class="form-note">Не передавай пароль и коды подтверждения другим людям.</div>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>Никнейм<input name="nickname" autocomplete="nickname" minlength="2" maxlength="24" placeholder="Как тебя называть?" required></label>
+        <label>Логин или электронная почта<input name="login" autocomplete="username" minlength="3" maxlength="190" placeholder="Например, detective_7" required></label>
+        <label>Пароль<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Не менее 10 символов" required></label>
+        <div class="avatar-picker"><span class="field-title">Выбери аватар</span><div class="avatar-options">
+          <label><input type="radio" name="avatar" value="🕵️" checked><span>🕵️</span></label>
+          <label><input type="radio" name="avatar" value="🦊"><span>🦊</span></label>
+          <label><input type="radio" name="avatar" value="🐼"><span>🐼</span></label>
+          <label><input type="radio" name="avatar" value="🐱"><span>🐱</span></label>
+          <label><input type="radio" name="avatar" value="🦉"><span>🦉</span></label>
+          <label><input type="radio" name="avatar" value="🐸"><span>🐸</span></label>
+          <label><input type="radio" name="avatar" value="🐯"><span>🐯</span></label>
+          <label><input type="radio" name="avatar" value="🐧"><span>🐧</span></label>
+        </div></div>
+        <label class="consent-line"><input type="checkbox" name="policy_accepted" required><span>Я ознакомился(лась) с <a href="/static/privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</span></label>
+        <label class="consent-line"><input type="checkbox" name="guardian_acknowledged" required><span>Мне исполнилось 18 лет или регистрацию одобрил мой родитель / законный представитель.</span></label>
+        <button class="button button-primary button-wide" type="submit">Создать аккаунт <span>→</span></button>
+        <div class="form-note">Для регистрации не нужны паспорт, данные карты или оплата.</div>
+      </form>
+      <div class="guest-transfer-note" id="guestTransferNote">Текущий гостевой прогресс перенесётся в аккаунт после входа.</div>
+    </section>
+  </div>
+</body>
+</html>
