@@ -1,5 +1,6 @@
 import json
 import os
+import math
 from collections import defaultdict, deque
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -273,21 +274,93 @@ def ensure_progress(user: User, db: Session) -> Progress:
     return progress
 
 
-def calculate_trainer_score(result: TrainerResultInput) -> int:
-    if result.mode == "budget":
-        expected_keys = {"food", "housing", "transport", "savings", "fun"}
-        allocations = result.budget_allocations or {}
-        if set(allocations) != expected_keys:
-            raise HTTPException(status_code=400, detail="Для проверки бюджета нужны все пять конвертов.")
-        if any(value < 0 or value > 35000 for value in allocations.values()):
-            raise HTTPException(status_code=400, detail="Суммы конвертов должны быть от 0 до 35 000 ₽.")
-        if sum(allocations.values()) != 35000:
-            raise HTTPException(status_code=400, detail="Общая сумма конвертов должна быть ровно 35 000 ₽.")
+def round_to_step(value: float, step: int = 100) -> int:
+    """Округление вверх при ровно половине шага, как в Math.round браузера."""
+    return int(math.floor(float(value) / step + 0.5) * step)
+
+
+def budget_ranges(income: int, housing_cost: int) -> dict[str, tuple[int, int]]:
+    return {
+        "food": (round_to_step(income * 0.18), round_to_step(income * 0.34)),
+        "housing": (housing_cost, round_to_step(housing_cost * 1.15)),
+        "transport": (round_to_step(income * 0.04), round_to_step(income * 0.15)),
+        "savings": (round_to_step(income * 0.10), round_to_step(income * 0.55)),
+        "fun": (round_to_step(income * 0.04), round_to_step(income * 0.20)),
+    }
+
+
+def calculate_budget_score(result: TrainerResultInput) -> int:
+    expected_keys = {"food", "housing", "transport", "savings", "fun"}
+    allocations = result.budget_allocations or {}
+    if set(allocations) != expected_keys:
+        raise HTTPException(status_code=400, detail="Для проверки бюджета нужны все пять конвертов.")
+    if any(value < 0 or value > 200000 for value in allocations.values()):
+        raise HTTPException(status_code=400, detail="Суммы конвертов должны быть в допустимом диапазоне.")
+
+    # Старые гостевые результаты из предыдущей версии сайта могут прийти при
+    # первом входе пользователя. Сохраняем совместимость для прежней схемы 35 000 ₽.
+    if not result.scenario_id:
+        if any(value > 35000 for value in allocations.values()) or sum(allocations.values()) != 35000:
+            raise HTTPException(status_code=400, detail="Старый результат бюджета имеет неверный общий баланс.")
         event = next((item for item in GAME_DATA["budget_events"] if item["id"] == result.event_id), None)
-        if not event:
+        if not event or "cost" not in event:
             raise HTTPException(status_code=400, detail="Учебное событие не найдено.")
         remaining = allocations["savings"] - event["cost"]
         return 5 if remaining >= 1500 else 3 if remaining >= 0 else 1
+
+    scenario = next((item for item in GAME_DATA.get("budget_scenarios", []) if item["id"] == result.scenario_id), None)
+    goal = next((item for item in GAME_DATA.get("budget_goals", []) if item["id"] == result.goal_id), None)
+    if not scenario or not goal or result.income is None or result.housing_cost is None or result.event_cost is None:
+        raise HTTPException(status_code=400, detail="Данные случайной ситуации или цели неполные.")
+
+    income = result.income
+    if income < scenario["income_min"] or income > scenario["income_max"] or income % 1000 != 0:
+        raise HTTPException(status_code=400, detail="Доход не соответствует выбранной учебной ситуации.")
+
+    housing_min = round_to_step(income * scenario["housing_min_percent"], 500)
+    housing_max = round_to_step(income * scenario["housing_max_percent"], 500)
+    housing_cost = result.housing_cost
+    if housing_cost % 500 != 0 or housing_cost < housing_min or housing_cost > housing_max:
+        raise HTTPException(status_code=400, detail="Расходы на жильё не соответствуют выбранной ситуации.")
+
+    event = next((item for item in GAME_DATA["budget_events"] if item["id"] == result.event_id), None)
+    if not event:
+        raise HTTPException(status_code=400, detail="Учебное событие не найдено.")
+    event_cost = result.event_cost
+    if event_cost % 100 != 0 or not event["min_cost"] <= event_cost <= event["max_cost"]:
+        raise HTTPException(status_code=400, detail="Стоимость случайного события недопустима.")
+
+    if sum(allocations.values()) != income:
+        raise HTTPException(status_code=400, detail="Сумма пяти конвертов должна точно равняться доходу.")
+
+    ranges = budget_ranges(income, housing_cost)
+    within = all(ranges[key][0] <= allocations[key] <= ranges[key][1] for key in expected_keys)
+    needs_met = (
+        allocations["food"] >= ranges["food"][0]
+        and allocations["housing"] >= ranges["housing"][0]
+        and allocations["transport"] >= ranges["transport"][0]
+    )
+    event_covered = allocations[event["charged_to"]] >= event_cost
+    reserve_after_event = allocations["savings"] - (event_cost if event["charged_to"] == "savings" else 0)
+    reserve_target = max(1000, round_to_step(income * 0.05))
+    no_overspend = all(allocations[key] <= ranges[key][1] for key in expected_keys)
+    goal_met = allocations["savings"] >= goal["monthly_target"]
+
+    score = 1
+    if needs_met:
+        score = 2
+    if needs_met and event_covered:
+        score = 3
+    if needs_met and event_covered and no_overspend and goal_met and reserve_after_event >= 0:
+        score = 4
+    if score == 4 and within and reserve_after_event >= reserve_target:
+        score = 5
+    return score
+
+
+def calculate_trainer_score(result: TrainerResultInput) -> int:
+    if result.mode == "budget":
+        return calculate_budget_score(result)
 
     cards_by_id = {item["id"]: item for item in GAME_DATA["scam_cards"]}
     answers = result.scam_answers

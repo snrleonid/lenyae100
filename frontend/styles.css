@@ -134,7 +134,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .hero-card h2 em { color: var(--accent); font-style: normal; }
 .hero-card p { max-width: 420px; margin: 0 0 19px; color: #b5c1d2; font-size: 11px; line-height: 1.7; }
 .hero-visual { position: absolute; right: 13px; bottom: -8px; width: 235px; height: 235px; opacity: .96; }
-.hero-visual img { width: 100%; height: 100%; object-fit: contain; }
+.hero-visual img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 17px rgba(0,0,0,.24)); }
 .hero-visual .hero-fallback { width: 100%; height: 100%; display: grid; place-items: center; font-size: 132px; filter: drop-shadow(0 16px 18px rgba(0,0,0,.2)); }
 .hero-visual .hero-fallback svg { width: 100%; height: 100%; }
 .level-card { min-height: 242px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -228,6 +228,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .training-card h3 { margin: 14px 0 5px; font-size: 16px; }
 .training-card p { max-width: 420px; margin: 0 0 17px; color: var(--ink-soft); font-size: 11px; line-height: 1.65; }
 .trainer-panel { max-width: 860px; margin: 0 auto; padding: 24px; }
+.budget-trainer-panel { max-width: none; }
 .trainer-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 17px; }
 .trainer-top h2 { margin: 0; font-size: 19px; }
 .trainer-top p { margin: 4px 0 0; color: var(--ink-soft); font-size: 11px; }
@@ -236,6 +237,40 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .budget-summary small { display: block; color: var(--muted); font-size: 9px; }
 .budget-summary strong { display: block; margin-top: 3px; font-size: 16px; }
 .budget-envelope-list { display: grid; gap: 11px; }
+
+.budget-scenario-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 15px 0; padding: 16px 17px; border: 1px solid rgba(104,135,181,.2); border-radius: 14px; background: linear-gradient(115deg, var(--surface-2), var(--surface)); }
+.budget-scenario-card h3 { margin: 8px 0 4px; font-size: 15px; }
+.budget-scenario-card p { max-width: 560px; margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.6; }
+
+.budget-goal-card { display: flex; align-items: center; gap: 12px; margin: 14px 0; padding: 14px 16px; border: 1px solid rgba(234,177,84,.28); border-radius: 13px; background: linear-gradient(110deg, rgba(255,184,77,.13), var(--surface)); }
+.budget-goal-symbol { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 12px; color: #8d5e1c; background: #ffedce; font-size: 20px; }
+.budget-goal-card small { display: block; margin-bottom: 3px; color: #a47b42; font-size: 8px; font-weight: 900; letter-spacing: .12em; }
+.budget-goal-card strong { display: block; color: var(--ink); font-size: 12px; }
+.budget-goal-card p { margin: 3px 0 0; color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
+html[data-theme="dark"] .budget-goal-card { border-color: #5a482f; background: linear-gradient(110deg, #302a20, #1d2b42); }
+html[data-theme="dark"] .budget-goal-symbol { color: #f0c77e; background: #493720; }
+html[data-theme="dark"] .budget-goal-card small { color: #d4b178; }
+.budget-instruction { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 11px; padding: 12px 14px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; color: var(--ink-soft); background: var(--surface-2); font-size: 11px; line-height: 1.55; }
+.budget-instruction strong { flex: 0 0 auto; color: var(--ink); }
+.budget-range-hint { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 500; }
+.budget-event-card { display: flex; align-items: center; gap: 13px; margin: 18px 0 12px; padding: 15px; border: 1px solid #f1dfc2; border-radius: 13px; background: #fff9ef; }
+.budget-event-copy { min-width: 0; }
+.budget-event-copy strong { display: block; font-size: 12px; }
+.budget-event-copy p { margin: 3px 0; color: #8d7756; font-size: 10px; line-height: 1.5; }
+.budget-event-copy small { color: #a47739; font-size: 9px; font-weight: 750; }
+.budget-footnote { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.budget-check-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+.budget-unallocated { color: var(--ink-soft); font-size: 10px; font-weight: 700; }
+.budget-result ul { margin: 10px 0 14px; padding-left: 18px; color: var(--ink-soft); font-size: 10px; line-height: 1.65; }
+.budget-result li + li { margin-top: 4px; }
+.budget-result.is-good { border: 1px solid rgba(57,168,137,.25); background: rgba(57,168,137,.07); }
+.budget-result.is-review { border: 1px solid rgba(230,150,38,.25); background: rgba(230,150,38,.07); }
+html[data-theme="dark"] .budget-scenario-card { border-color: #2d405d; background: linear-gradient(115deg, #1d2b42, #17243a); }
+html[data-theme="dark"] .budget-instruction { background: #1d2b42; }
+html[data-theme="dark"] .budget-event-card { border-color: #5c492f; background: #2b261d; }
+html[data-theme="dark"] .budget-event-copy p { color: #c4a878; }
+html[data-theme="dark"] .budget-event-copy small { color: #e2ba78; }
+
 .envelope-row { display: grid; grid-template-columns: minmax(135px, .9fr) minmax(100px, 1.5fr) 100px; align-items: center; gap: 12px; }
 .envelope-label { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 750; }
 .envelope-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: #f1f4fa; font-size: 16px; }
@@ -487,6 +522,13 @@ html[data-theme="dark"] .cookie-banner { box-shadow: 0 18px 50px rgba(0,0,0,.4);
   .answer-option { padding: 11px; font-size: 11px; }
   .training-grid { grid-template-columns: 1fr; }
   .trainer-panel { padding: 15px; }
+  .budget-scenario-card, .budget-check-row, .budget-footnote { align-items: stretch; flex-direction: column; }
+  .budget-scenario-card .button, .budget-footnote .button, .budget-check-row .button { width: 100%; }
+  .budget-instruction { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .budget-event-card { align-items: flex-start; }
+  .budget-event-card .event-cost { align-self: center; font-size: 12px; }
+  .budget-summary { grid-template-columns: 1fr 1fr; }
+  .budget-summary div:first-child { grid-column: 1 / -1; }
   .envelope-row { grid-template-columns: 1fr 95px; gap: 8px; }
   .envelope-row input[type="range"] { grid-column: 1 / -1; grid-row: 2; }
   .envelope-row input[type="number"] { grid-column: 2; grid-row: 1; }

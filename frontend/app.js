@@ -4,7 +4,6 @@
   const STORAGE_KEY = "fd_guest_progress_v1";
   const THEME_KEY = "fd_theme";
   const COOKIE_KEY = "fd_cookie_notice";
-  const BUDGET_SALARY = 35000;
   const LETTERS = ["А", "Б", "В", "Г"];
   const CATEGORY_LABELS = ["Все карточки", "История денег", "Психология трат", "Супермаркет", "Бюджет", "Безопасность", "Инфляция", "Бизнес", "Накопления", "Кредит"];
   const BUDGET_CATEGORIES = [
@@ -36,7 +35,7 @@
     favoritesOnly: false,
     focusFactId: null,
     budget: {
-      allocations: { food: 15000, housing: 8000, transport: 3000, savings: 5000, fun: 4000 },
+      allocations: {},
       event: null,
       result: null
     },
@@ -184,17 +183,8 @@
   }
 
   function heroMascotSvg() {
-    return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Векторный маскот детектива">
-      <defs><linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#455d7c"/><stop offset="1" stop-color="#172a45"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5da"/><stop offset="1" stop-color="#f3bb63"/></linearGradient></defs>
-      <circle cx="122" cy="115" r="100" fill="#ffffff" opacity=".055"/><path d="M50 222c7-48 38-73 72-73s67 25 74 73" fill="url(#coat)" stroke="#7187a5" stroke-width="3"/>
-      <path d="M84 82c0-35 16-55 43-55 29 0 46 20 46 55v20H84V82Z" fill="#f1c18a"/><path d="M75 80c7-42 28-63 63-63 29 0 48 19 54 55-20-10-37-15-58-15-20 0-40 8-59 23Z" fill="#182a43"/><path d="M73 80c22-13 47-20 72-20 19 0 35 4 51 12l-4 12H76Z" fill="#273d5b"/>
-      <path d="M95 91c5-7 12-10 20-8M145 83c8-2 15 1 20 8" fill="none" stroke="#6f4a35" stroke-width="4" stroke-linecap="round"/><circle cx="111" cy="98" r="4" fill="#24334b"/><circle cx="151" cy="98" r="4" fill="#24334b"/><path d="M121 118c8 7 17 7 25 0" fill="none" stroke="#9b5b4b" stroke-width="3" stroke-linecap="round"/>
-      <path d="M87 154c13-14 25-18 37-18 18 0 34 8 45 21l-18 29h-47l-17-32Z" fill="#e9b477"/><path d="m94 160-19 39 45 19 28-28-25-23Z" fill="#233957"/><path d="m150 160 19 39-45 19-28-28 25-23Z" fill="#2b4568"/>
-      <circle cx="161" cy="123" r="31" fill="none" stroke="url(#glass)" stroke-width="9"/><circle cx="161" cy="123" r="20" fill="#fff" opacity=".12"/><path d="m183 146 25 25" stroke="#f4c16e" stroke-width="10" stroke-linecap="round"/><path d="m202 171 10 10" stroke="#f4c16e" stroke-width="10" stroke-linecap="round"/>
-      <path d="M37 213h170" stroke="#6c819e" stroke-width="2" opacity=".45"/>
-    </svg>`;
+    return `<img src="/static/assets/detective_mascot.png?v=1.1" alt="Дружелюбный финансовый детектив с увеличительным стеклом" loading="eager" decoding="async">`;
   }
-
 
   function inlineIcon(name) {
     const icons = {
@@ -376,40 +366,141 @@
   function renderTraining() {
     $("#app").innerHTML = `<div class="section-heading"><div><div class="section-kicker">МИНИ-ТРЕНАЖЁРЫ</div><h2>Практика без реального риска</h2><p>Потренируйся принимать решения на учебных сценариях. Никаких настоящих платежей и банковских данных.</p></div></div>
       <div class="training-grid">
-        <article class="card training-card"><div class="training-card-top"><div class="training-icon">🗂️</div><span class="pill green">35 000 ₽ · учебные</span></div><h3>Симулятор бюджета</h3><p>Распредели виртуальный доход по конвертам, учти неожиданное событие и постарайся сохранить деньги на цель.</p><button class="button button-primary" data-action="open-budget">Начать симуляцию <span>→</span></button></article>
+        <article class="card training-card"><div class="training-card-top"><div class="training-icon">🗂️</div><span class="pill green">18–72 тыс. ₽ · учебные</span></div><h3>Симулятор бюджета</h3><p>Каждый раунд — новый доход и жизненная ситуация. Найди баланс, проверь реалистичность расходов и переживи случайное событие.</p><button class="button button-primary" data-action="open-budget">Начать симуляцию <span>→</span></button></article>
         <article class="card training-card"><div class="training-card-top"><div class="training-icon" style="background:#fff0f0">🛡️</div><span class="pill orange">8 карточек</span></div><h3>Детектор скама</h3><p>Изучи учебные сообщения, предложения о работе и уведомления. Реши, где безопасно, а где прячутся красные флаги.</p><button class="button button-primary" data-action="open-scam">Проверить внимательность <span>→</span></button></article>
       </div>
       <div class="card" style="margin-top:16px;padding:17px 19px;display:flex;align-items:center;gap:12px"><div class="stat-icon gold">✦</div><div style="flex:1"><strong style="font-size:12px">Награды за практику</strong><div class="small-text">За каждый тренажёр опыт начисляется один раз в день. Ошибки — часть обучения.</div></div><span class="pill">До 20 XP за режим</span></div>`;
   }
 
+  function roundTo(value, step = 100) {
+    return Math.round(Number(value || 0) / step) * step;
+  }
+
+  function randomInt(min, max, step = 100) {
+    const first = Math.ceil(min / step);
+    const last = Math.floor(max / step);
+    return (first + Math.floor(Math.random() * (last - first + 1))) * step;
+  }
+
+  function budgetBands(income, housingCost) {
+    return {
+      food: { min: roundTo(income * 0.18), max: roundTo(income * 0.34) },
+      housing: { min: housingCost, max: roundTo(housingCost * 1.15) },
+      transport: { min: roundTo(income * 0.04), max: roundTo(income * 0.15) },
+      savings: { min: roundTo(income * 0.10), max: roundTo(income * 0.55) },
+      fun: { min: roundTo(income * 0.04), max: roundTo(income * 0.20) }
+    };
+  }
+
   function drawBudgetEvent() {
     const events = state.data.budget_events;
-    state.budget.event = events[Math.floor(Math.random() * events.length)];
+    const event = events[Math.floor(Math.random() * events.length)];
+    state.budget.event = {
+      ...event,
+      cost: randomInt(event.min_cost, event.max_cost, 100)
+    };
     state.budget.result = null;
   }
 
+  function makeBudgetScenario() {
+    const scenarios = state.data.budget_scenarios || [];
+    const scenario = scenarios[Math.floor(Math.random() * scenarios.length)];
+    const income = randomInt(scenario.income_min, scenario.income_max, 1000);
+    const goals = state.data.budget_goals || [];
+    const goal = goals[Math.floor(Math.random() * goals.length)];
+    const housingPercent = scenario.housing_min_percent + Math.random() * (scenario.housing_max_percent - scenario.housing_min_percent);
+    const housingCost = Math.max(500, roundTo(income * housingPercent, 500));
+
+    // Это незаконченный черновик, а не готовый сбалансированный ответ.
+    // Игроку нужно самостоятельно пересмотреть все суммы и распределить остаток.
+    const allocations = {
+      food: randomInt(income * 0.12, income * 0.17, 100),
+      housing: housingCost,
+      transport: randomInt(income * 0.02, income * 0.04, 100),
+      savings: randomInt(income * 0.05, income * 0.09, 100),
+      fun: randomInt(income * 0.02, income * 0.05, 100)
+    };
+    return { scenario, goal, income, housingCost, allocations };
+  }
+
+  function checkBudgetPlan() {
+    const { scenario, goal, income, housingCost, event, allocations } = state.budget;
+    const bands = budgetBands(income, housingCost);
+    const total = Object.values(allocations).reduce((sum, value) => sum + Number(value || 0), 0);
+    const balanced = total === income;
+    const within = Object.keys(bands).every((key) => allocations[key] >= bands[key].min && allocations[key] <= bands[key].max);
+    const needsMet = allocations.food >= bands.food.min && allocations.housing >= bands.housing.min && allocations.transport >= bands.transport.min;
+    const eventCovered = Number(allocations[event.charged_to] || 0) >= event.cost;
+    const reserveAfterEvent = allocations.savings - (event.charged_to === "savings" ? event.cost : 0);
+    const reserveTarget = Math.max(1000, roundTo(income * 0.05));
+    const noOverspend = Object.keys(bands).every((key) => allocations[key] <= bands[key].max);
+    const goalMet = allocations.savings >= goal.monthly_target;
+
+    let score = 1;
+    if (balanced && needsMet) score = 2;
+    if (balanced && needsMet && eventCovered) score = 3;
+    if (balanced && needsMet && eventCovered && noOverspend && goalMet && reserveAfterEvent >= 0) score = 4;
+    if (score === 4 && within && reserveAfterEvent >= reserveTarget) score = 5;
+
+    const issues = [];
+    for (const key of Object.keys(bands)) {
+      const amount = allocations[key];
+      const category = BUDGET_CATEGORIES.find((item) => item.id === key);
+      if (amount < bands[key].min) {
+        issues.push(`${category.label}: не хватает ${fmt(bands[key].min - amount)} ₽ до учебного минимума.`);
+      } else if (amount > bands[key].max) {
+        issues.push(`${category.label}: сумма выглядит завышенной для этого сценария. Верхний ориентир — ${fmt(bands[key].max)} ₽.`);
+      }
+    }
+    if (!eventCovered) {
+      const category = BUDGET_CATEGORIES.find((item) => item.id === event.charged_to);
+      issues.push(`На событие не хватает ${fmt(event.cost - allocations[event.charged_to])} ₽ в конверте «${category.label}».`);
+    }
+    if (!goalMet) {
+      issues.push(`Для цели «${goal.title}» нужно откладывать ${fmt(goal.monthly_target)} ₽ в месяц. Сейчас запланировано ${fmt(allocations.savings)} ₽.`);
+    }
+    if (reserveAfterEvent < reserveTarget) {
+      issues.push(`После события в резерве останется ${fmt(Math.max(0, reserveAfterEvent))} ₽. Желательно оставить хотя бы ${fmt(reserveTarget)} ₽.`);
+    }
+
+    const message = score === 5
+      ? `Отличный план для ситуации «${scenario.title}». Ты выполнил цель «${goal.title}», оплатил событие и сохранил резерв ${fmt(reserveAfterEvent)} ₽.`
+      : `План набрал ${score} из 5 баллов. ${issues.join(" ") || "Проверь распределение: некоторые суммы можно сделать устойчивее."}`;
+    return { score, success: score >= 4, message, issues, balanced, total, reserveAfterEvent, eventCovered, needsMet, within };
+  }
+
   function renderBudgetTrainer() {
-    if (!state.budget.event) drawBudgetEvent();
-    const event = state.budget.event;
-    const alloc = state.budget.allocations;
-    const total = Object.values(alloc).reduce((sum, value) => sum + Number(value || 0), 0);
-    const savingsAfterEvent = Number(alloc.savings || 0) - event.cost;
-    const rows = BUDGET_CATEGORIES.map((category) => `<div class="envelope-row">
-      <div class="envelope-label"><span class="envelope-icon">${inlineIcon(category.id)}</span><span>${category.label}</span></div>
-      <input type="range" min="0" max="${BUDGET_SALARY}" step="100" value="${alloc[category.id]}" data-budget="${category.id}" aria-label="Распределение: ${category.label}">
-      <input type="number" min="0" max="${BUDGET_SALARY}" step="100" value="${alloc[category.id]}" data-budget-number="${category.id}" aria-label="Сумма на категорию ${category.label}">
-    </div>`).join("");
+    const { scenario, goal, income, housingCost, allocations, event } = state.budget;
+    const bands = budgetBands(income, housingCost);
+    const total = Object.values(allocations).reduce((sum, value) => sum + Number(value || 0), 0);
+    const remaining = income - total;
+    const reserveAfterEvent = allocations.savings - (event.charged_to === "savings" ? event.cost : 0);
+    const rows = BUDGET_CATEGORIES.map((category) => {
+      const band = bands[category.id];
+      const value = allocations[category.id];
+      return `<div class="envelope-row" data-category="${category.id}">
+        <div class="envelope-label"><span class="envelope-icon">${inlineIcon(category.id)}</span><span>${category.label}<small class="budget-range-hint">Ориентир: ${fmt(band.min)}–${fmt(band.max)} ₽</small></span></div>
+        <input type="range" min="0" max="${income}" step="100" value="${value}" data-budget="${category.id}" aria-label="Распределение: ${category.label}">
+        <input type="number" min="0" max="${income}" step="100" value="${value}" data-budget-number="${category.id}" aria-label="Сумма на категорию ${category.label}">
+      </div>`;
+    }).join("");
     const result = state.budget.result;
+    const budgetStatus = remaining === 0 ? "Баланс сходится ✓" : remaining > 0 ? `Не распределено ${fmt(remaining)} ₽` : `Перерасход ${fmt(Math.abs(remaining))} ₽`;
+    const remainingText = remaining > 0 ? `Осталось распределить: ${fmt(remaining)} ₽` : remaining < 0 ? `Перерасход: ${fmt(Math.abs(remaining))} ₽` : "Весь доход распределён";
+
     $("#app").innerHTML = `<button class="back-link" data-nav="training">← Все тренажёры</button>
-      <section class="card trainer-panel">
-        <div class="trainer-top"><div><div class="section-kicker">УЧЕБНЫЙ СИМУЛЯТОР</div><h2>Симулятор бюджета</h2><p>Доход на месяц — ${fmt(BUDGET_SALARY)} ₽. Распредели его по пяти конвертам.</p></div><span class="pill orange">Без реальных денег</span></div>
-        <div class="budget-summary"><div><small>Учебный доход</small><strong>${fmt(BUDGET_SALARY)} ₽</strong></div><div><small>Уже распределено</small><strong id="budgetAssigned">${fmt(total)} ₽</strong></div><div><small>Накопления после события</small><strong id="budgetSavingsAfter">${fmt(savingsAfterEvent)} ₽</strong></div></div>
+      <section class="card trainer-panel budget-trainer-panel">
+        <div class="trainer-top"><div><div class="section-kicker">СЛУЧАЙНАЯ ЖИЗНЕННАЯ СИТУАЦИЯ</div><h2>Симулятор бюджета</h2><p>Распредели доход самостоятельно. Готового правильного шаблона нет.</p></div><span class="pill orange">Без реальных денег</span></div>
+        <div class="budget-scenario-card"><div><span class="pill blue">${escapeHtml(scenario.tag)}</span><h3>${escapeHtml(scenario.title)}</h3><p>${escapeHtml(scenario.description)}</p></div><button class="button button-secondary" data-action="budget-restart">Новая ситуация ↻</button></div>
+        <div class="budget-goal-card"><span class="budget-goal-symbol">✦</span><div><small>ЦЕЛЬ ЭТОГО МЕСЯЦА</small><strong>${escapeHtml(goal.title)}</strong><p>${escapeHtml(goal.description)} Накопи ${fmt(goal.total_cost)} ₽ за ${goal.months} мес. — откладывай по ${fmt(goal.monthly_target)} ₽ ежемесячно.</p></div></div>
+        <div class="budget-summary"><div><small>Доход на руки за месяц</small><strong>${fmt(income)} ₽</strong></div><div><small>Уже распределено</small><strong id="budgetAssigned">${fmt(total)} ₽</strong></div><div><small>Резерв после события</small><strong id="budgetSavingsAfter">${fmt(reserveAfterEvent)} ₽</strong></div></div>
+        <div class="budget-instruction"><strong>Твоя задача</strong><span>Учти обязательные расходы, оставь деньги на накопления и предусмотри незапланированную трату.</span></div>
         <div class="budget-envelope-list">${rows}</div>
-        <div class="budget-total-bar"><span>Сумма конвертов должна равняться доходу</span><strong id="budgetTotalStatus">${total === BUDGET_SALARY ? "Баланс сходится ✓" : `Разница: ${fmt(BUDGET_SALARY - total)} ₽`}</strong></div>
-        <div class="progress-track"><div id="budgetTotalFill" class="progress-fill" style="width:${Math.min(100, total / BUDGET_SALARY * 100)}%"></div></div>
-        <div class="event-card"><div class="event-icon">⚡</div><div><strong>Событие месяца: ${escapeHtml(event.title)}</strong><p>${escapeHtml(event.text)}</p></div><div class="event-cost">−${fmt(event.cost)} ₽</div></div>
-        <div class="question-footer"><small>Подсказка: после события желательно сохранить минимум 1 500 ₽ на цель.</small><button class="button button-secondary" data-action="budget-draw">Другое событие ↻</button></div>
-        ${result ? `<div class="budget-result"><h3>${result.success ? "План устойчивый — отлично!" : "План можно улучшить"}</h3><p>${escapeHtml(result.message)}</p><div class="reward-row" style="justify-content:flex-start;margin-bottom:0"><span class="reward-chip">${result.score}/5 баллов</span><span class="reward-chip">${result.reward.awarded ? `+${result.reward.xp} XP` : "Бонус за сегодня уже получен"}</span></div><button class="button button-primary" style="margin-top:13px" data-action="budget-restart">Попробовать ещё раз</button></div>` : `<div style="margin-top:19px"><button class="button button-primary button-wide" data-action="budget-complete" ${total !== BUDGET_SALARY ? "disabled" : ""}>Проверить мой план <span>→</span></button></div>`}
+        <div class="budget-total-bar"><span>Распределено ${fmt(total)} ₽ из ${fmt(income)} ₽</span><strong id="budgetTotalStatus">${budgetStatus}</strong></div>
+        <div class="progress-track"><div id="budgetTotalFill" class="progress-fill" style="width:${Math.min(100, total / income * 100)}%"></div></div>
+        <div class="budget-event-card"><div class="event-icon">⚡</div><div class="budget-event-copy"><strong>Событие месяца: ${escapeHtml(event.title)}</strong><p>${escapeHtml(event.text)}</p><small>Оплатить ${fmt(event.cost)} ₽ ${event.charged_label}</small></div><div class="event-cost">−${fmt(event.cost)} ₽</div></div>
+        <div class="budget-footnote"><span>Диапазоны рядом с конвертами — ориентиры этого учебного сценария, а не универсальные нормы для всех.</span><button class="button button-secondary" data-action="budget-draw">Другое событие ↻</button></div>
+        ${result ? `<div class="budget-result ${result.success ? "is-good" : "is-review"}"><h3>${result.success ? "План выглядит устойчивым" : "Есть что улучшить"}</h3><p>${escapeHtml(result.message)}</p>${result.issues?.length ? `<ul>${result.issues.map((issue) => `<li>${escapeHtml(issue)}</li>`).join("")}</ul>` : ""}<div class="reward-row" style="justify-content:flex-start;margin-bottom:0"><span class="reward-chip">${result.score}/5 баллов</span><span class="reward-chip">${result.reward.awarded ? `+${result.reward.xp} XP` : "Бонус за сегодня уже получен"}</span></div><button class="button button-primary" style="margin-top:13px" data-action="budget-restart">Новая ситуация</button></div>` : `<div class="budget-check-row"><div class="budget-unallocated" id="budgetRemaining">${remainingText}</div><button class="button button-primary" data-action="budget-complete" ${total !== income ? "disabled" : ""}>Проверить мой план <span>→</span></button></div>`}
       </section>`;
   }
 
@@ -657,60 +748,59 @@
   }
 
   function openBudget() {
-    state.budget.allocations = { food: 15000, housing: 8000, transport: 3000, savings: 5000, fun: 4000 };
-    state.budget.result = null;
+    const challenge = makeBudgetScenario();
+    state.budget = { ...challenge, event: null, result: null };
     drawBudgetEvent();
     setView("budget");
   }
 
   function updateBudgetField(category, value) {
-    const number = Math.max(0, Math.min(BUDGET_SALARY, Math.round((Number(value) || 0) / 100) * 100));
+    if (!Object.prototype.hasOwnProperty.call(state.budget.allocations, category)) return;
+    const income = state.budget.income;
+    const number = Math.max(0, Math.min(income, Math.round((Number(value) || 0) / 100) * 100));
     state.budget.allocations[category] = number;
     const range = $(`[data-budget="${category}"]`);
     const numeric = $(`[data-budget-number="${category}"]`);
     if (range) range.value = number;
     if (numeric) numeric.value = number;
-    const total = Object.values(state.budget.allocations).reduce((sum, item) => sum + item, 0);
+    const total = Object.values(state.budget.allocations).reduce((sum, item) => sum + Number(item || 0), 0);
+    const remaining = income - total;
     const event = state.budget.event;
+    const reserveAfter = state.budget.allocations.savings - (event?.charged_to === "savings" ? event.cost : 0);
     const assigned = $("#budgetAssigned");
     const savingsAfter = $("#budgetSavingsAfter");
     const status = $("#budgetTotalStatus");
     const fill = $("#budgetTotalFill");
+    const remainingLabel = $("#budgetRemaining");
     if (assigned) assigned.textContent = `${fmt(total)} ₽`;
-    if (savingsAfter) savingsAfter.textContent = `${fmt(state.budget.allocations.savings - (event?.cost || 0))} ₽`;
-    if (status) status.textContent = total === BUDGET_SALARY ? "Баланс сходится ✓" : `Разница: ${fmt(BUDGET_SALARY - total)} ₽`;
-    if (fill) fill.style.width = `${Math.min(100, total / BUDGET_SALARY * 100)}%`;
+    if (savingsAfter) savingsAfter.textContent = `${fmt(reserveAfter)} ₽`;
+    if (status) status.textContent = total === income ? "Баланс сходится ✓" : remaining > 0 ? `Не распределено ${fmt(remaining)} ₽` : `Перерасход ${fmt(Math.abs(remaining))} ₽`;
+    if (fill) fill.style.width = `${Math.min(100, total / income * 100)}%`;
+    if (remainingLabel) remainingLabel.textContent = remaining > 0 ? `Осталось распределить: ${fmt(remaining)} ₽` : remaining < 0 ? `Перерасход: ${fmt(Math.abs(remaining))} ₽` : "Весь доход распределён";
     const button = $('[data-action="budget-complete"]');
-    if (button) button.disabled = total !== BUDGET_SALARY;
+    if (button) button.disabled = total !== income;
   }
 
   async function completeBudget() {
-    const alloc = state.budget.allocations;
-    const total = Object.values(alloc).reduce((sum, value) => sum + Number(value || 0), 0);
-    if (total !== BUDGET_SALARY) {
-      toast("Сначала распредели всю сумму: общий баланс должен быть ровно 35 000 ₽.", "error");
+    const review = checkBudgetPlan();
+    if (!review.balanced) {
+      toast(`Распредели всю сумму. Сейчас разница составляет ${fmt(Math.abs(state.budget.income - review.total))} ₽.`, "error");
       return;
     }
-    const event = state.budget.event;
-    const after = alloc.savings - event.cost;
-    let score = 0;
-    let success = false;
-    let message = "";
-    if (after >= 1500) {
-      score = 5; success = true;
-      message = `Ты оплатил событие на ${fmt(event.cost)} ₽ из резерва и сохранил ${fmt(after)} ₽. План сбалансирован: обязательные расходы учтены, а на цель осталось не меньше 1 500 ₽.`;
-    } else if (after >= 0) {
-      score = 3;
-      message = `Событие оплачено, но после него осталось только ${fmt(after)} ₽. План не ушёл в минус, однако запас на цель маловат. Попробуй немного увеличить накопления или сократить необязательные траты.`;
-    } else {
-      score = 1;
-      message = `На событие не хватает ${fmt(Math.abs(after))} ₽ из конверта накоплений. Пересмотри распределение: можно уменьшить необязательные расходы и заранее предусмотреть резерв.`;
-    }
+    const { scenario, goal, income, housingCost, event, allocations } = state.budget;
     try {
-      const reward = await awardTrainer("budget", score, { budget_allocations: { ...alloc }, event_id: event.id });
-      state.budget.result = { success, score, message, reward };
+      const reward = await awardTrainer("budget", review.score, {
+        budget_allocations: { ...allocations },
+        scenario_id: scenario.id,
+        goal_id: goal.id,
+        income,
+        housing_cost: housingCost,
+        event_id: event.id,
+        event_cost: event.cost
+      });
+      state.budget.result = { ...review, reward };
       render();
-      toast(reward.awarded ? `Тренажёр завершён: +${reward.xp} XP` : "Бонус за этот режим сегодня уже получен.", reward.awarded ? "success" : "");
+      toast(reward.awarded ? `Проверка завершена: +${reward.xp} XP` : "Бонус за этот режим сегодня уже получен.", reward.awarded ? "success" : "");
     } catch (error) { toast(error.message, "error"); }
   }
 

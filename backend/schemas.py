@@ -61,7 +61,12 @@ class ScamChoiceInput(BaseModel):
 class TrainerResultInput(BaseModel):
     mode: str = Field(pattern="^(budget|scam)$")
     budget_allocations: dict[str, int] | None = None
+    scenario_id: str | None = Field(default=None, max_length=40)
+    goal_id: str | None = Field(default=None, max_length=40)
+    income: int | None = Field(default=None, ge=0, le=200000)
+    housing_cost: int | None = Field(default=None, ge=0, le=100000)
     event_id: str | None = Field(default=None, max_length=40)
+    event_cost: int | None = Field(default=None, ge=0, le=30000)
     scam_answers: list[ScamChoiceInput] = Field(default_factory=list, max_length=8)
 
 
